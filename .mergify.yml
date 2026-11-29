@@ -1,8 +1,8 @@
 shared:
   ci_checks: &ci_checks
-    - check-success = build
-    - check-success = test
-    - check-success = lint
+    - check-success = JavaScript Build on Ubuntu (latest, ubuntu-latest)
+    - check-success = JavaScript Test on Ubuntu (latest, ubuntu-latest)
+    - check-success = JavaScript Lint on Ubuntu (latest, ubuntu-latest)
 
 merge_protections_settings:
   auto_merge_conditions:
