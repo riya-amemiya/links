@@ -27,14 +27,32 @@ export const Route = createFileRoute("/works/$slug")({
       work,
     };
   },
-  head: ({ loaderData }) =>
-    loaderData
-      ? getPageHead({
-          canonical: `${defaultUrl}/works/${getWorkSlug(loaderData.work)}`,
-          description: loaderData.work.blurb,
-          title: `${loaderData.work.link.name} | ${defaultTitle}`,
-        })
-      : { meta: [{ title: `Works | ${defaultTitle}` }] },
+  head: ({ loaderData }) => {
+    if (!loaderData) {
+      return { meta: [{ title: `Works | ${defaultTitle}` }] };
+    }
+    const canonical = `${defaultUrl}/works/${getWorkSlug(loaderData.work)}`;
+    return getPageHead({
+      canonical,
+      description: loaderData.work.blurb,
+      structuredData: {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        name: loaderData.work.link.name,
+        description: loaderData.work.blurb,
+        url: canonical,
+        codeRepository: loaderData.work.link.url,
+        keywords: loaderData.work.stack.join(", "),
+        dateCreated: loaderData.work.year,
+        author: {
+          "@type": "Person",
+          name: getContent("profile").name,
+          url: defaultUrl,
+        },
+      },
+      title: `${loaderData.work.link.name} | ${defaultTitle}`,
+    });
+  },
   component: WorkDetail,
 });
 

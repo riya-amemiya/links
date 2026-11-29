@@ -299,7 +299,11 @@ export default defineConfig({
   plugins: [
     cloudflare({ viteEnvironment: { name: "ssr" } }),
     tanstackStart({
-      pages: [{ path: "/robots.txt" }, { path: "/sitemap.xml" }],
+      pages: [
+        { path: "/llms.txt" },
+        { path: "/robots.txt" },
+        { path: "/sitemap.xml" },
+      ],
       prerender: {
         enabled: true,
       },
