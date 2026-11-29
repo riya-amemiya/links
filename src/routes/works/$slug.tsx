@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 
 import { StageBriefing } from "@/components/arcade/stage-briefing";
-import { defaultDescription, defaultTitle } from "@/config/defaultMetadata";
+import { defaultTitle } from "@/config/defaultMetadata";
 import { defaultUrl } from "@/config/defaultUrl";
 import { getContent } from "@/lib/getContent";
 import { getPageHead } from "@/lib/getPageHead";
@@ -30,9 +30,8 @@ export const Route = createFileRoute("/works/$slug")({
   head: ({ loaderData }) =>
     loaderData
       ? getPageHead({
-          canonical: `${defaultUrl}/works`,
-          description: `${loaderData.work.link.name} | ${defaultDescription}`,
-          openGraphTitle: defaultTitle,
+          canonical: `${defaultUrl}/works/${getWorkSlug(loaderData.work)}`,
+          description: loaderData.work.blurb,
           title: `${loaderData.work.link.name} | ${defaultTitle}`,
         })
       : { meta: [{ title: `Works | ${defaultTitle}` }] },

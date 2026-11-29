@@ -11,8 +11,12 @@ export const Route = createFileRoute("/")({
     getPageHead({
       canonical: defaultUrl,
       description: defaultDescription,
-      openGraphImage: true,
-      openGraphTitle: defaultTitle,
+      structuredData: {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: defaultTitle,
+        url: defaultUrl,
+      },
       title: defaultTitle,
     }),
   component: Index,

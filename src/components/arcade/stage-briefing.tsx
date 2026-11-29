@@ -34,9 +34,9 @@ export const StageBriefing = ({
         <span className="font-mono arc-text-13 font-bold text-arc-accent tracking-widest">
           STAGE {stageNumber}
         </span>
-        <h2 className="font-sans arc-text-34 text-arc-bright font-extrabold -tracking-arc-2 max-md:arc-text-26">
+        <h1 className="font-sans arc-text-34 text-arc-bright font-extrabold -tracking-arc-2 max-md:arc-text-26">
           <Glitch text={work.link.name}>{work.link.name}</Glitch>
-        </h2>
+        </h1>
         <ArcLink className="ml-auto" to="/works">
           <CaretLeftIcon className="size-4" /> Stages
         </ArcLink>
