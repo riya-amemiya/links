@@ -4,3 +4,7 @@
 
 /assets/*
   Cache-Control: public,max-age=31536000,immutable
+
+/.well-known/ai-catalog.json
+  ! Access-Control-Allow-Origin
+  Access-Control-Allow-Origin: *

@@ -13,10 +13,19 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as LabRouteImport } from './routes/lab'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as McpRouteImport } from './routes/mcp'
+import { Route as OpenapiDotjsonRouteImport } from './routes/openapi[.]json'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as DotwellKnownAiCatalogDotjsonRouteImport } from './routes/[.]well-known/ai-catalog[.]json'
+import { Route as DotwellKnownApiCatalogRouteImport } from './routes/[.]well-known/api-catalog'
+import { Route as ApiProfileDotjsonRouteImport } from './routes/api/profile[.]json'
+import { Route as ApiWorksDotjsonRouteImport } from './routes/api/works[.]json'
 import { Route as WorksIndexRouteImport } from './routes/works/index'
 import { Route as WorksSlugRouteImport } from './routes/works/$slug'
+import { Route as DotwellKnownAgentSkillsIndexDotjsonRouteImport } from './routes/[.]well-known/agent-skills/index[.]json'
+import { Route as DotwellKnownMcpServerCardDotjsonRouteImport } from './routes/[.]well-known/mcp/server-card[.]json'
+import { Route as DotwellKnownAgentSkillsRiyaAmemiyaLinksSkillDotmdRouteImport } from './routes/[.]well-known/agent-skills/riya-amemiya-links/skill[.]md'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -38,6 +47,16 @@ const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpenapiDotjsonRoute = OpenapiDotjsonRouteImport.update({
+  id: '/openapi.json',
+  path: '/openapi.json',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
@@ -46,6 +65,27 @@ const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DotwellKnownAiCatalogDotjsonRoute =
+  DotwellKnownAiCatalogDotjsonRouteImport.update({
+    id: '/.well-known/ai-catalog.json',
+    path: '/.well-known/ai-catalog.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DotwellKnownApiCatalogRoute = DotwellKnownApiCatalogRouteImport.update({
+  id: '/.well-known/api-catalog',
+  path: '/.well-known/api-catalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiProfileDotjsonRoute = ApiProfileDotjsonRouteImport.update({
+  id: '/api/profile.json',
+  path: '/api/profile.json',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiWorksDotjsonRoute = ApiWorksDotjsonRouteImport.update({
+  id: '/api/works.json',
+  path: '/api/works.json',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorksIndexRoute = WorksIndexRouteImport.update({
@@ -58,26 +98,62 @@ const WorksSlugRoute = WorksSlugRouteImport.update({
   path: '/works/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DotwellKnownAgentSkillsIndexDotjsonRoute =
+  DotwellKnownAgentSkillsIndexDotjsonRouteImport.update({
+    id: '/.well-known/agent-skills/index.json',
+    path: '/.well-known/agent-skills/index.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DotwellKnownMcpServerCardDotjsonRoute =
+  DotwellKnownMcpServerCardDotjsonRouteImport.update({
+    id: '/.well-known/mcp/server-card.json',
+    path: '/.well-known/mcp/server-card.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DotwellKnownAgentSkillsRiyaAmemiyaLinksSkillDotmdRoute =
+  DotwellKnownAgentSkillsRiyaAmemiyaLinksSkillDotmdRouteImport.update({
+    id: '/.well-known/agent-skills/riya-amemiya-links/skill.md',
+    path: '/.well-known/agent-skills/riya-amemiya-links/skill.md',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/home': typeof HomeRoute
   '/lab': typeof LabRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/mcp': typeof McpRoute
+  '/openapi.json': typeof OpenapiDotjsonRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/.well-known/ai-catalog.json': typeof DotwellKnownAiCatalogDotjsonRoute
+  '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
+  '/api/profile.json': typeof ApiProfileDotjsonRoute
+  '/api/works.json': typeof ApiWorksDotjsonRoute
   '/works/$slug': typeof WorksSlugRoute
   '/works/': typeof WorksIndexRoute
+  '/.well-known/agent-skills/index.json': typeof DotwellKnownAgentSkillsIndexDotjsonRoute
+  '/.well-known/mcp/server-card.json': typeof DotwellKnownMcpServerCardDotjsonRoute
+  '/.well-known/agent-skills/riya-amemiya-links/skill.md': typeof DotwellKnownAgentSkillsRiyaAmemiyaLinksSkillDotmdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/home': typeof HomeRoute
   '/lab': typeof LabRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/mcp': typeof McpRoute
+  '/openapi.json': typeof OpenapiDotjsonRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/.well-known/ai-catalog.json': typeof DotwellKnownAiCatalogDotjsonRoute
+  '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
+  '/api/profile.json': typeof ApiProfileDotjsonRoute
+  '/api/works.json': typeof ApiWorksDotjsonRoute
   '/works/$slug': typeof WorksSlugRoute
   '/works': typeof WorksIndexRoute
+  '/.well-known/agent-skills/index.json': typeof DotwellKnownAgentSkillsIndexDotjsonRoute
+  '/.well-known/mcp/server-card.json': typeof DotwellKnownMcpServerCardDotjsonRoute
+  '/.well-known/agent-skills/riya-amemiya-links/skill.md': typeof DotwellKnownAgentSkillsRiyaAmemiyaLinksSkillDotmdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -85,10 +161,19 @@ export interface FileRoutesById {
   '/home': typeof HomeRoute
   '/lab': typeof LabRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/mcp': typeof McpRoute
+  '/openapi.json': typeof OpenapiDotjsonRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/.well-known/ai-catalog.json': typeof DotwellKnownAiCatalogDotjsonRoute
+  '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
+  '/api/profile.json': typeof ApiProfileDotjsonRoute
+  '/api/works.json': typeof ApiWorksDotjsonRoute
   '/works/$slug': typeof WorksSlugRoute
   '/works/': typeof WorksIndexRoute
+  '/.well-known/agent-skills/index.json': typeof DotwellKnownAgentSkillsIndexDotjsonRoute
+  '/.well-known/mcp/server-card.json': typeof DotwellKnownMcpServerCardDotjsonRoute
+  '/.well-known/agent-skills/riya-amemiya-links/skill.md': typeof DotwellKnownAgentSkillsRiyaAmemiyaLinksSkillDotmdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -97,30 +182,57 @@ export interface FileRouteTypes {
     | '/home'
     | '/lab'
     | '/llms.txt'
+    | '/mcp'
+    | '/openapi.json'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/.well-known/ai-catalog.json'
+    | '/.well-known/api-catalog'
+    | '/api/profile.json'
+    | '/api/works.json'
     | '/works/$slug'
     | '/works/'
+    | '/.well-known/agent-skills/index.json'
+    | '/.well-known/mcp/server-card.json'
+    | '/.well-known/agent-skills/riya-amemiya-links/skill.md'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/home'
     | '/lab'
     | '/llms.txt'
+    | '/mcp'
+    | '/openapi.json'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/.well-known/ai-catalog.json'
+    | '/.well-known/api-catalog'
+    | '/api/profile.json'
+    | '/api/works.json'
     | '/works/$slug'
     | '/works'
+    | '/.well-known/agent-skills/index.json'
+    | '/.well-known/mcp/server-card.json'
+    | '/.well-known/agent-skills/riya-amemiya-links/skill.md'
   id:
     | '__root__'
     | '/'
     | '/home'
     | '/lab'
     | '/llms.txt'
+    | '/mcp'
+    | '/openapi.json'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/.well-known/ai-catalog.json'
+    | '/.well-known/api-catalog'
+    | '/api/profile.json'
+    | '/api/works.json'
     | '/works/$slug'
     | '/works/'
+    | '/.well-known/agent-skills/index.json'
+    | '/.well-known/mcp/server-card.json'
+    | '/.well-known/agent-skills/riya-amemiya-links/skill.md'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -128,10 +240,19 @@ export interface RootRouteChildren {
   HomeRoute: typeof HomeRoute
   LabRoute: typeof LabRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
+  McpRoute: typeof McpRoute
+  OpenapiDotjsonRoute: typeof OpenapiDotjsonRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  DotwellKnownAiCatalogDotjsonRoute: typeof DotwellKnownAiCatalogDotjsonRoute
+  DotwellKnownApiCatalogRoute: typeof DotwellKnownApiCatalogRoute
+  ApiProfileDotjsonRoute: typeof ApiProfileDotjsonRoute
+  ApiWorksDotjsonRoute: typeof ApiWorksDotjsonRoute
   WorksSlugRoute: typeof WorksSlugRoute
   WorksIndexRoute: typeof WorksIndexRoute
+  DotwellKnownAgentSkillsIndexDotjsonRoute: typeof DotwellKnownAgentSkillsIndexDotjsonRoute
+  DotwellKnownMcpServerCardDotjsonRoute: typeof DotwellKnownMcpServerCardDotjsonRoute
+  DotwellKnownAgentSkillsRiyaAmemiyaLinksSkillDotmdRoute: typeof DotwellKnownAgentSkillsRiyaAmemiyaLinksSkillDotmdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -164,6 +285,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/openapi.json': {
+      id: '/openapi.json'
+      path: '/openapi.json'
+      fullPath: '/openapi.json'
+      preLoaderRoute: typeof OpenapiDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/robots.txt': {
       id: '/robots.txt'
       path: '/robots.txt'
@@ -176,6 +311,34 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/ai-catalog.json': {
+      id: '/.well-known/ai-catalog.json'
+      path: '/.well-known/ai-catalog.json'
+      fullPath: '/.well-known/ai-catalog.json'
+      preLoaderRoute: typeof DotwellKnownAiCatalogDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/api-catalog': {
+      id: '/.well-known/api-catalog'
+      path: '/.well-known/api-catalog'
+      fullPath: '/.well-known/api-catalog'
+      preLoaderRoute: typeof DotwellKnownApiCatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/profile.json': {
+      id: '/api/profile.json'
+      path: '/api/profile.json'
+      fullPath: '/api/profile.json'
+      preLoaderRoute: typeof ApiProfileDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/works.json': {
+      id: '/api/works.json'
+      path: '/api/works.json'
+      fullPath: '/api/works.json'
+      preLoaderRoute: typeof ApiWorksDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/works/': {
@@ -192,6 +355,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorksSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.well-known/agent-skills/index.json': {
+      id: '/.well-known/agent-skills/index.json'
+      path: '/.well-known/agent-skills/index.json'
+      fullPath: '/.well-known/agent-skills/index.json'
+      preLoaderRoute: typeof DotwellKnownAgentSkillsIndexDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/mcp/server-card.json': {
+      id: '/.well-known/mcp/server-card.json'
+      path: '/.well-known/mcp/server-card.json'
+      fullPath: '/.well-known/mcp/server-card.json'
+      preLoaderRoute: typeof DotwellKnownMcpServerCardDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/agent-skills/riya-amemiya-links/skill.md': {
+      id: '/.well-known/agent-skills/riya-amemiya-links/skill.md'
+      path: '/.well-known/agent-skills/riya-amemiya-links/skill.md'
+      fullPath: '/.well-known/agent-skills/riya-amemiya-links/skill.md'
+      preLoaderRoute: typeof DotwellKnownAgentSkillsRiyaAmemiyaLinksSkillDotmdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -200,10 +384,21 @@ const rootRouteChildren: RootRouteChildren = {
   HomeRoute: HomeRoute,
   LabRoute: LabRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
+  McpRoute: McpRoute,
+  OpenapiDotjsonRoute: OpenapiDotjsonRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  DotwellKnownAiCatalogDotjsonRoute: DotwellKnownAiCatalogDotjsonRoute,
+  DotwellKnownApiCatalogRoute: DotwellKnownApiCatalogRoute,
+  ApiProfileDotjsonRoute: ApiProfileDotjsonRoute,
+  ApiWorksDotjsonRoute: ApiWorksDotjsonRoute,
   WorksSlugRoute: WorksSlugRoute,
   WorksIndexRoute: WorksIndexRoute,
+  DotwellKnownAgentSkillsIndexDotjsonRoute:
+    DotwellKnownAgentSkillsIndexDotjsonRoute,
+  DotwellKnownMcpServerCardDotjsonRoute: DotwellKnownMcpServerCardDotjsonRoute,
+  DotwellKnownAgentSkillsRiyaAmemiyaLinksSkillDotmdRoute:
+    DotwellKnownAgentSkillsRiyaAmemiyaLinksSkillDotmdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

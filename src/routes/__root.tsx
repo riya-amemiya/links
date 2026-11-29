@@ -5,13 +5,14 @@ import {
   Scripts,
   createRootRoute,
 } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import resetCss from "the-new-css-reset/css/reset.css?url";
 
 import { ArcadeRoot } from "@/components/arcade/arcade-root";
 import { defaultDescription, defaultTitle } from "@/config/defaultMetadata";
 import { defaultUrl } from "@/config/defaultUrl";
 import { openGraphImageMeta } from "@/lib/getPageHead";
+import { registerWebMcpTools } from "@/lib/registerWebMcpTools";
 import globalsCss from "@/styles/globals.css?url";
 
 export const Route = createRootRoute({
@@ -51,6 +52,7 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
+  useEffect(() => registerWebMcpTools(), []);
   return (
     <RootDocument>
       <Outlet />

@@ -300,7 +300,14 @@ export default defineConfig({
     cloudflare({ viteEnvironment: { name: "ssr" } }),
     tanstackStart({
       pages: [
+        { path: "/.well-known/agent-skills/index.json" },
+        { path: "/.well-known/agent-skills/riya-amemiya-links/skill.md" },
+        { path: "/.well-known/ai-catalog.json" },
+        { path: "/.well-known/mcp/server-card.json" },
+        { path: "/api/profile.json" },
+        { path: "/api/works.json" },
         { path: "/llms.txt" },
+        { path: "/openapi.json" },
         { path: "/robots.txt" },
         { path: "/sitemap.xml" },
       ],

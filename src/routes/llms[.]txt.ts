@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { defaultDescription, defaultTitle } from "@/config/defaultMetadata";
 import { defaultUrl } from "@/config/defaultUrl";
+import { agentSkillPath } from "@/lib/getAgentSkillMarkdown";
 import { getContent } from "@/lib/getContent";
 import { getWorkSlug } from "@/lib/getWorkSlug";
 
@@ -24,6 +25,13 @@ export const Route = createFileRoute("/llms.txt")({
             "",
             `- [Home](${defaultUrl}/home): Profile, skills, and links of ${profile.name}`,
             `- [Works](${defaultUrl}/works): Open source works by ${profile.name}`,
+            "",
+            "## Agents",
+            "",
+            `- [MCP server](${defaultUrl}/mcp): Streamable HTTP endpoint with the get_profile, list_works, and get_work tools`,
+            `- [OpenAPI](${defaultUrl}/openapi.json): JSON API for the profile and works`,
+            `- [Agent skill](${defaultUrl}${agentSkillPath}): How to read this site as an agent`,
+            `- [Home as Markdown](${defaultUrl}/home): Request any page with Accept: text/markdown to receive Markdown`,
             "",
             "## Links",
             "",
