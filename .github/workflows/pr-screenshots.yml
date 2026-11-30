@@ -2,7 +2,7 @@ name: PR Screenshots
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review, closed]
 
 permissions:
   contents: write
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   screenshots:
     name: Capture and comment page screenshots
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -116,3 +116,19 @@ jobs:
                 body,
               });
             }
+
+  cleanup:
+    name: Delete screenshots branch
+    if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Delete screenshots branch
+        env:
+          BRANCH: screenshots/pr-${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if gh api "repos/${{ github.repository }}/git/ref/heads/$BRANCH" --silent; then
+            gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/$BRANCH"
+          fi
