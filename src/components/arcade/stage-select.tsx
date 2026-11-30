@@ -14,9 +14,9 @@ export const StageSelect = ({ works }: { works: Content[] }) => (
   <div>
     <Hud label="Stage Select" right="STAGE 1/1" />
     <div className="mb-4 flex flex-wrap items-center gap-3.5">
-      <h2 className="font-sans arc-text-34 text-arc-bright font-extrabold -tracking-arc-2 max-md:arc-text-26">
+      <h1 className="font-sans arc-text-34 text-arc-bright font-extrabold -tracking-arc-2 max-md:arc-text-26">
         <Glitch text="Stage Select">Stage Select</Glitch>
-      </h2>
+      </h1>
       <span className="font-mono arc-text-11 text-arc-fg/40 tracking-widest">
         SELECT A STAGE ▶
       </span>

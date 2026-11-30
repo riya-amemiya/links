@@ -1,3 +1,4 @@
+import { defaultTitle } from "@/config/defaultMetadata";
 import { defaultUrl } from "@/config/defaultUrl";
 
 export const openGraphImageMeta = [
@@ -11,23 +12,25 @@ export const openGraphImageMeta = [
 export const getPageHead = ({
   canonical,
   description,
-  openGraphImage = false,
-  openGraphTitle,
+  structuredData,
   title,
 }: {
   canonical: string;
   description: string;
-  openGraphImage?: boolean;
-  openGraphTitle: string;
+  structuredData?: Record<string, unknown>;
   title: string;
 }) => ({
   meta: [
     { title },
     { name: "description", content: description },
-    { property: "og:title", content: openGraphTitle },
+    { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:url", content: canonical },
-    ...(openGraphImage ? openGraphImageMeta : []),
+    { property: "og:site_name", content: defaultTitle },
+    ...openGraphImageMeta,
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
+    ...(structuredData ? [{ "script:ld+json": structuredData }] : []),
   ],
   links: [{ rel: "canonical", href: canonical }],
 });

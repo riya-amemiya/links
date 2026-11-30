@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 
 import { StageBriefing } from "@/components/arcade/stage-briefing";
-import { defaultDescription, defaultTitle } from "@/config/defaultMetadata";
+import { defaultTitle } from "@/config/defaultMetadata";
 import { defaultUrl } from "@/config/defaultUrl";
 import { getContent } from "@/lib/getContent";
 import { getPageHead } from "@/lib/getPageHead";
@@ -27,15 +27,32 @@ export const Route = createFileRoute("/works/$slug")({
       work,
     };
   },
-  head: ({ loaderData }) =>
-    loaderData
-      ? getPageHead({
-          canonical: `${defaultUrl}/works`,
-          description: `${loaderData.work.link.name} | ${defaultDescription}`,
-          openGraphTitle: defaultTitle,
-          title: `${loaderData.work.link.name} | ${defaultTitle}`,
-        })
-      : { meta: [{ title: `Works | ${defaultTitle}` }] },
+  head: ({ loaderData }) => {
+    if (!loaderData) {
+      return { meta: [{ title: `Works | ${defaultTitle}` }] };
+    }
+    const canonical = `${defaultUrl}/works/${getWorkSlug(loaderData.work)}`;
+    return getPageHead({
+      canonical,
+      description: loaderData.work.blurb,
+      structuredData: {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        name: loaderData.work.link.name,
+        description: loaderData.work.blurb,
+        url: canonical,
+        codeRepository: loaderData.work.link.url,
+        keywords: loaderData.work.stack.join(", "),
+        dateCreated: loaderData.work.year,
+        author: {
+          "@type": "Person",
+          name: getContent("profile").name,
+          url: defaultUrl,
+        },
+      },
+      title: `${loaderData.work.link.name} | ${defaultTitle}`,
+    });
+  },
   component: WorkDetail,
 });
 

@@ -1,11 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { defaultUrl } from "@/config/defaultUrl";
+import { getContent } from "@/lib/getContent";
+import { getWorkSlug } from "@/lib/getWorkSlug";
 
 const entries = [
   { path: "", changeFrequency: "yearly", priority: 1 },
   { path: "/home", changeFrequency: "yearly", priority: 0.9 },
   { path: "/works", changeFrequency: "monthly", priority: 0.8 },
+  ...getContent("works").contents.map((content) => ({
+    path: `/works/${getWorkSlug(content)}`,
+    changeFrequency: "yearly",
+    priority: 0.7,
+  })),
   { path: "/lab", changeFrequency: "yearly", priority: 0.5 },
 ];
 
