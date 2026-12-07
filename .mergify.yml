@@ -3,6 +3,7 @@ shared:
     - check-success = JavaScript Build on Ubuntu (latest, ubuntu-latest)
     - check-success = JavaScript Test on Ubuntu (latest, ubuntu-latest)
     - check-success = JavaScript Lint on Ubuntu (latest, ubuntu-latest)
+    - check-success = Playwright E2E on Ubuntu (latest, ubuntu-latest)
 
 merge_protections_settings:
   auto_merge_conditions:
@@ -20,6 +21,7 @@ merge_protections:
   - name: Maintainer review
     if:
       - author != riya-amemiya
+      - author != dependabot[bot]
     success_conditions:
       - approved-reviews-by = riya-amemiya
 
