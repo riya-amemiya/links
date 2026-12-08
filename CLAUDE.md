@@ -113,7 +113,6 @@ public/
 - Uses Vitest with Storybook integration for component testing
 - Browser testing via Playwright (chromium, headless)
 - Stories located in `src/stories/` using CSF format with play functions
-- Storybook setup file: `.storybook/vitest.setup.ts`
 - Storybook uses `@storybook/react-vite` and loads `.storybook/vite.config.ts` (via `core.builder.options.viteConfigPath`) instead of the app's `vite.config.ts`
 
 ### CI/CD
