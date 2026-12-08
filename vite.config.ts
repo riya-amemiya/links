@@ -272,12 +272,6 @@ export default defineConfig({
     },
     overrides: [
       {
-        files: [".storybook/vitest.setup.ts"],
-        rules: {
-          "import/no-namespace": "off",
-        },
-      },
-      {
         files: ["tailwind.config.cjs"],
         rules: {
           "unicorn/prefer-module": "off",

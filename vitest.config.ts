@@ -54,7 +54,6 @@ const config = defineConfig({
             }),
             instances: [{ browser: "chromium" }],
           },
-          setupFiles: [".storybook/vitest.setup.ts"],
           typecheck: {
             enabled: true,
             tsconfig: "tsconfig.test.json",
