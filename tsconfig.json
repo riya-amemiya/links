@@ -42,7 +42,7 @@
   "include": [
     "types/**/*.ts",
     ".storybook/**/*.ts",
-    "cloudflare-env.d.ts",
+    ".cloudflare/types",
     "**/*.ts",
     "**/*.tsx",
     "vitest.config.mts"

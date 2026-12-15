@@ -63,6 +63,8 @@ jobs:
               with:
                   path: '**/node_modules'
                   key: dev-depends-${{ matrix.os }}-bun${{ matrix.bun-version }}-${{ hashFiles('package.json') }}
+            - name: Generate Cloudflare types
+              run: bun run cf-typegen
             - name: Lint
               run: bun run lint
     test:
