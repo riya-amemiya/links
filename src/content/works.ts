@@ -3,6 +3,27 @@ import type { Work } from "@/types/worksType";
 export const works: Work = {
   contents: [
     {
+      id: "x5c8v1n3b7qz",
+      link: {
+        id: "m2j9h4f6g0ds",
+        name: "Dartel",
+        url: "https://github.com/riya-amemiya/Dartel",
+        icon: ["GitHubLogoIcon"],
+      },
+      description: "<p>A fast terminal emulator written in Rust.</p>",
+      img: {
+        url: "/content/github.png",
+        height: 1000,
+        width: 1000,
+      },
+      blurb:
+        "A GPU-rendered terminal emulator for Apple Silicon macOS and Linux—a SIMD VT parser, tabs, Sixel and kitty graphics, and a control socket for agents and scripts.",
+      meta: "Terminal",
+      stack: ["Rust"],
+      type: "App",
+      year: "2026",
+    },
+    {
       id: "k9m2p7qwx4n1",
       link: {
         id: "b3t8r1c6h0jv",
