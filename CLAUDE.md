@@ -28,7 +28,7 @@ There is no headless CMS. Every page is prerendered at build time and deployed t
 ### Key Architecture Points
 
 - **Framework**: TanStack Start (TanStack Router file routes) with Vite, React 19, static prerendering (`prerender` in `vite.config.ts`)
-- **Runtime**: Bun package manager
+- **Runtime**: Bun package manager. When `node_modules` is missing, run `bun install --frozen-lockfile` before lint, tests, or builds without asking first, because it installs only the versions pinned in `bun.lock` and changes no tracked file
 - **Deployment**: Cloudflare Workers via `@cloudflare/vite-plugin` (`riya-amemiya-links.tokidux.com`); prerendered HTML is served as static assets, and the worker (`@tanstack/react-start/server-entry`) handles the rest
 - **Middleware**: `src/start.ts` registers global request middleware (Cloudflare rate limiter, production security headers); `public/_headers` sets the same security headers on static assets
 - **Fonts**: Geist / Geist Mono from Google Fonts, linked in `src/routes/__root.tsx`
