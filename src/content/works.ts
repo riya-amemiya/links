@@ -3,6 +3,153 @@ import type { Work } from "@/types/worksType";
 export const works: Work = {
   contents: [
     {
+      id: "q7v2m9x4k1tz",
+      link: {
+        id: "w3n8c5r0j6hb",
+        name: "matchador",
+        url: "https://github.com/riya-amemiya/matchador",
+        icon: ["GitHubLogoIcon"],
+      },
+      description: "<p>A regular expression engine for byte slices.</p>",
+      img: {
+        url: "/content/github.png",
+        height: 1000,
+        width: 1000,
+      },
+      blurb:
+        "A regular expression engine for byte slices written in Rust, with the syntax and the leftmost-first matches of the regex crate. Searches a set of patterns in one scan.",
+      meta: "Library",
+      stack: ["Rust"],
+      type: "Library",
+      year: "2026",
+    },
+    {
+      id: "d4h1s8p6y3wn",
+      link: {
+        id: "z9k2f7b5t0gm",
+        name: "haymdall",
+        url: "https://github.com/riya-amemiya/haymdall",
+        icon: ["GitHubLogoIcon"],
+      },
+      description: "<p>Byte and substring search for Rust.</p>",
+      img: {
+        url: "/content/github.png",
+        height: 1000,
+        width: 1000,
+      },
+      blurb:
+        "Dependency-free byte and substring search for Rust. Uses AVX2 on x86_64 when the processor has it, chosen at run time.",
+      meta: "Library",
+      stack: ["Rust"],
+      type: "Library",
+      year: "2026",
+    },
+    {
+      id: "r6b3j0c9u5xe",
+      link: {
+        id: "a1m7q4v8n2ks",
+        name: "radixty",
+        url: "https://github.com/riya-amemiya/radixty",
+        icon: ["GitHubLogoIcon"],
+      },
+      description: "<p>A Base64 encoder and decoder for Rust.</p>",
+      img: {
+        url: "/content/github.png",
+        height: 1000,
+        width: 1000,
+      },
+      blurb:
+        "A dependency-free Base64 and base64url encoder and decoder for Rust.",
+      meta: "Library",
+      stack: ["Rust"],
+      type: "Library",
+      year: "2026",
+    },
+    {
+      id: "n8g5w2t7e4lp",
+      link: {
+        id: "y6d3x0h9r1cf",
+        name: "ninjson",
+        url: "https://github.com/riya-amemiya/ninjson",
+        icon: ["GitHubLogoIcon"],
+      },
+      description: "<p>A JSON reader and writer for Rust.</p>",
+      img: {
+        url: "/content/github.png",
+        height: 1000,
+        width: 1000,
+      },
+      blurb:
+        "A dependency-free JSON reader and writer for Rust with compact and indented output.",
+      meta: "Library",
+      stack: ["Rust"],
+      type: "Library",
+      year: "2026",
+    },
+    {
+      id: "h2z9k6f1v8qa",
+      link: {
+        id: "t5s0p7j4b3mw",
+        name: "digitan",
+        url: "https://github.com/riya-amemiya/digitan",
+        icon: ["GitHubLogoIcon"],
+      },
+      description: "<p>Arbitrary precision integers in safe Rust.</p>",
+      img: {
+        url: "/content/github.png",
+        height: 1000,
+        width: 1000,
+      },
+      blurb:
+        "Dependency-free arbitrary precision integers written in safe Rust, with Montgomery modular exponentiation, roots, and radix conversion.",
+      meta: "Library",
+      stack: ["Rust"],
+      type: "Library",
+      year: "2026",
+    },
+    {
+      id: "c0y7r4n3m6ud",
+      link: {
+        id: "g8x1w5k2q9tj",
+        name: "runicode",
+        url: "https://github.com/riya-amemiya/runicode",
+        icon: ["GitHubLogoIcon"],
+      },
+      description: "<p>Unicode character data for Rust.</p>",
+      img: {
+        url: "/content/github.png",
+        height: 1000,
+        width: 1000,
+      },
+      blurb:
+        "Dependency-free Unicode 17.0.0 character data and code point sets for Rust. Covers general categories, scripts, grapheme breaks, case folding, Normalization Form C, and the IDNA mapping table.",
+      meta: "Library",
+      stack: ["Rust"],
+      type: "Library",
+      year: "2026",
+    },
+    {
+      id: "u1p8t5b2z7gs",
+      link: {
+        id: "e4c9h6n3v0ry",
+        name: "uriel",
+        url: "https://github.com/riya-amemiya/uriel",
+        icon: ["GitHubLogoIcon"],
+      },
+      description: "<p>A WHATWG URL parser written in Rust.</p>",
+      img: {
+        url: "/content/github.png",
+        height: 1000,
+        width: 1000,
+      },
+      blurb:
+        "A URL parser written in Rust that follows the WHATWG URL Standard. Resolves relative references and handles IDNA hosts, Punycode, and percent-encoding.",
+      meta: "Library",
+      stack: ["Rust"],
+      type: "Library",
+      year: "2026",
+    },
+    {
       id: "x5c8v1n3b7qz",
       link: {
         id: "m2j9h4f6g0ds",
