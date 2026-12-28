@@ -33,7 +33,7 @@ jobs:
           bun install --lockfile-only
       - name: Run scanner
         id: scan
-        uses: google/osv-scanner-action/osv-scanner-action@a2b667c3c1f146327c5e3ec33cc24173895ae77e # v2.8.0
+        uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428 # v2.8.1
         env:
           GOTOOLCHAIN: auto
         with:
@@ -51,7 +51,7 @@ jobs:
             exit 1
           fi
       - name: Run osv-scanner-reporter
-        uses: google/osv-scanner-action/osv-reporter-action@a2b667c3c1f146327c5e3ec33cc24173895ae77e # v2.8.0
+        uses: google/osv-scanner-action/osv-reporter-action@b063649de1d90608953d3544d68935524358a428 # v2.8.1
         with:
           scan-args: |-
             --output=results.sarif
@@ -89,7 +89,7 @@ jobs:
           bun install --lockfile-only
       - name: Run scanner on existing code
         id: scan-old
-        uses: google/osv-scanner-action/osv-scanner-action@a2b667c3c1f146327c5e3ec33cc24173895ae77e # v2.8.0
+        uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428 # v2.8.1
         env:
           GOTOOLCHAIN: auto
         with:
@@ -107,7 +107,7 @@ jobs:
           bun install --lockfile-only
       - name: Run scanner on new code
         id: scan-new
-        uses: google/osv-scanner-action/osv-scanner-action@a2b667c3c1f146327c5e3ec33cc24173895ae77e # v2.8.0
+        uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428 # v2.8.1
         env:
           GOTOOLCHAIN: auto
         with:
@@ -134,7 +134,7 @@ jobs:
           fi
           exit "${status}"
       - name: Run osv-scanner-reporter
-        uses: google/osv-scanner-action/osv-reporter-action@a2b667c3c1f146327c5e3ec33cc24173895ae77e # v2.8.0
+        uses: google/osv-scanner-action/osv-reporter-action@b063649de1d90608953d3544d68935524358a428 # v2.8.1
         with:
           scan-args: |-
             --output=results.sarif
